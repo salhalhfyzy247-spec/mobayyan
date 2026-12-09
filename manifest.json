@@ -1,0 +1,19 @@
+{
+  "name": "مُبين | كاشف الحقائق الغذائية",
+  "short_name": "مُبين",
+  "description": "تطبيق عربي ذكي لفحص وتحليل المنتجات الغذائية والمكونات بدقة ومعرفة تأثيرها حسب حالتك الصحية.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ecfdf5",
+  "theme_color": "#0f766e",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

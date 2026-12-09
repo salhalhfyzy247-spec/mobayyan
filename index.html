@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المساعد الصحي الذكي للمنتجات | Supervision: Hashed Al-Hafizi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+      --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+      --font-latin: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+      --font-signature: "Amiri", "Plus Jakarta Sans", Georgia, serif;
+      --font-arabic-calligraphy: "Aref Ruqaa", "Amiri", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--font-body);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.20), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.14), transparent 45%),
+        linear-gradient(180deg, #e0f2fe 0%, #f8fafc 50%, #ecfdf5 100%);
+      color: var(--text);
+      padding: 18px 14px 44px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #065f46 0%, #0d9488 48%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.25);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .supervisor-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .supervisor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
+      color: #451a03;
+      border: 1.5px solid #fef9c3;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      direction: ltr;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .supervisor-badge span.sup-label {
+      color: #78350f;
+      font-family: var(--font-latin);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .supervisor-badge span.sup-name {
+      font-family: var(--font-signature);
+      font-style: italic;
+      font-size: 1.08rem;
+      background: linear-gradient(90deg, #1e1b4b 0%, #0f766e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .arabic-sub-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 118, 110, 0.9) 55%, rgba(180, 83, 9, 0.88) 100%);
+      border: 1px solid rgba(254, 240, 138, 0.65);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      direction: rtl;
+    }
+
+    .arabic-sub-credit .ar-credit-text {
+      font-family: var(--font-arabic-calligraphy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fef08a 0%, #ffffff 55%, #99f6e4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tips-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1.5px solid #99f6e4;
+      border-top: 4px solid #0284c7;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 100%);
+      border: 1px solid #99f6e4;
+      padding: 3px 11px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    label.field-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    select:focus,
+    textarea:focus {
+      background: #ffffff;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+
+    .upload-box {
+      border: 2px dashed #0284c7;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ecfdf5 100%);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .upload-box:hover {
+      border-color: var(--teal);
+    }
+
+    .upload-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gallery {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-camera {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
+    }
+
+    .upload-hint {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    #previewWrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    #preview {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 14px;
+      border: 2px solid #7dd3fc;
+      background: #ffffff;
+      object-fit: contain;
+    }
+
+    .file-meta {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-analyze {
+      flex: 1;
+      min-width: 210px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 55%, #0284c7 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-analyze:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    .btn-analyze:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-clear {
+      padding: 13px 18px;
+      border: 1.5px solid #fecdd3;
+      background: #fff1f2;
+      color: #be123c;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background: #ffe4e6;
+    }
+
+    .result-card {
+      border-top: 4px solid var(--teal);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .status-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .status-healthy {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-moderate {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-unhealthy {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .btn-copy {
+      padding: 9px 15px;
+      border-radius: 11px;
+      border: 1.5px solid #93c5fd;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      color: #1d4ed8;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: #dbeafe;
+    }
+
+    .result-body {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 140px;
+      white-space: pre-wrap;
+      line-height: 1.85;
+      font-size: 0.96rem;
+      color: #1e293b;
+    }
+
+    .tips-list {
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tips-list li {
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-right: 4px solid #0d9488;
+      border-radius: 12px;
+      padding: 11px 14px;
+      line-height: 1.75;
+      font-size: 0.93rem;
+      color: #1e293b;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.05);
+    }
+
+    .tips-list li strong {
+      color: #0f766e;
+    }
+
+    .footer {
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 50%, #e0f2fe 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.1);
+    }
+
+    .supervision-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 58%, #0284c7 100%);
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      direction: ltr;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24);
+    }
+
+    .supervision-line .sup-prefix {
+      color: #fde68a;
+      font-family: var(--font-latin);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .supervision-line .sup-author {
+      font-family: var(--font-signature);
+      font-style: italic;
+      font-size: 1.2rem;
+      background: linear-gradient(90deg, #ffffff 0%, #99f6e4 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .footer-arabic-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f766e 55%, #b45309 100%);
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+      direction: rtl;
+    }
+
+    .footer-arabic-credit span {
+      font-family: var(--font-arabic-calligraphy);
+      font-size: 1.22rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fef08a 0%, #ffffff 50%, #99f6e4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .disclaimer-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 640px;
+    }
+
+    /* أزرار سياسة الخصوصية وبوت دعم مُبَيِّن */
+    .mubayan-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .mubayan-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mubayan-pill-btn:hover {
+      border-color: #0d9488;
+      color: #0f766e;
+      background: #f0fdfa;
+    }
+
+    .mubayan-tg-btn {
+      border-color: #7dd3fc;
+      color: #0369a1;
+      background: #f0f9ff;
+    }
+
+    .mubayan-tg-btn:hover {
+      border-color: #0284c7;
+      color: #075985;
+      background: #e0f2fe;
+    }
+
+    .privacy-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .privacy-modal-overlay.active {
+      display: flex;
+    }
+
+    .privacy-modal-card {
+      background: #ffffff;
+      color: #1e293b;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: right;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    }
+
+    .privacy-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .privacy-modal-header h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .privacy-close-icon {
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .privacy-modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: #334155;
+    }
+
+    .privacy-date {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin: 0 0 14px;
+    }
+
+    .privacy-modal-body h4 {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 16px 0 8px;
+    }
+
+    .privacy-modal-body ul {
+      margin: 0 0 12px;
+      padding-right: 18px;
+    }
+
+    .privacy-modal-body li {
+      margin-bottom: 6px;
+    }
+
+    .privacy-modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .privacy-confirm-btn {
+      width: 100%;
+      background: #0d9488;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- ربط ملفات تطبيق الجوال (PWA) -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill">🥗 فاحص المنتجات الذكي</span>
+        <div class="supervisor-stack">
+          <div class="supervisor-badge">
+            <span>✦</span>
+            <span class="sup-label">Supervision:</span>
+            <span class="sup-name">Hashed Al-Hafizi</span>
+          </div>
+          <div class="arabic-sub-credit">
+            <span>✧</span>
+            <span class="ar-credit-text">إشراف: حاشد الحفيظي</span>
+          </div>
+        </div>
+      </div>
+      <h1>تحليل المنتجات الغذائية والصحة العامة</h1>
+      <p>اختر صورة من الاستوديو أو صوّر المنتج مباشرة لقراءة المكونات والقيم الغذائية وتقييم أضراره حسب الحالة الصحية بدقة.</p>
+    </header>
+
+    <section class="card">
+      <div>
+        <span class="section-tag">1. تحديد الحالة الصحية</span>
+        <label class="field-label" for="conditionSelect">الحالة الصحية للتركيز عليها</label>
+        <select id="conditionSelect">
+          <option value="تحليل شامل لكل الحالات الشائعة (السكري، الضغط، القلب، الكلى، القولون، الحساسية)">تحليل شامل لكل الحالات الشائعة</option>
+          <option value="مرضى السكري">مرضى السكري</option>
+          <option value="مرضى ارتفاع ضغط الدم">مرضى ارتفاع ضغط الدم</option>
+          <option value="مرضى القلب والكوليسترول">مرضى القلب والكوليسترول</option>
+          <option value="مرضى الكلى">مرضى الكلى</option>
+          <option value="القولون العصبي أو حساسية الجهاز الهضمي">القولون العصبي أو حساسية الجهاز الهضمي</option>
+        </select>
+      </div>
+
+      <div>
+        <span class="section-tag">2. صورة المنتج أو الملصق</span>
+        <div class="upload-box">
+          <div class="upload-buttons">
+            <label class="btn-gallery" for="galleryInput">🖼️ رفع صورة من الاستوديو</label>
+            <label class="btn-camera" for="cameraInput">📷 تصوير بالكاميرا</label>
+          </div>
+          <input id="galleryInput" type="file" accept="image/*" hidden />
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+          <div class="upload-hint">يُفضّل أن تكون قائمة المكونات وجدول القيم الغذائية واضحين في الصورة</div>
+          <div id="previewWrap">
+            <img id="preview" alt="معاينة صورة المنتج" />
+            <div id="fileMeta" class="file-meta"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-tag">3. سؤال إضافي (اختياري)</span>
+        <label class="field-label" for="extraNote">ملاحظات أو استفسار خاص بالمنتج</label>
+        <textarea id="extraNote" rows="2" placeholder="مثال: هل يناسب الأطفال؟ هل يحتوي على سكر مضاف أو غلوتين أو مواد حافظة؟"></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeBtn" class="btn-analyze">🔍 فحص المنتج وإظهار التقرير</button>
+        <button id="clearBtn" type="button" class="btn-clear">🗑️ مسح الكل</button>
+      </div>
+    </section>
+
+    <section class="card result-card">
+      <div class="result-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 class="result-title">📋 تقرير الفحص الصحي</h2>
+          <span id="statusBadge" class="status-pill">بانتظار الفحص</span>
+        </div>
+        <button id="copyBtn" type="button" class="btn-copy">📄 نسخ التقرير</button>
+      </div>
+      <div id="resultBox" class="result-body">اختر صورة من الاستوديو أو صوّر المنتج، ثم اضغط على زر الفحص ليظهر التقرير الكامل هنا.</div>
+    </section>
+
+    <section class="card tips-card" aria-label="نصائح التصوير والتحليل">
+      <div>
+        <span class="section-tag">💡 نصائح التصوير والتحليل</span>
+        <h2 class="result-title">كيف تصوّر المنتج وتحلله بأفضل دقة؟</h2>
+      </div>
+      <ul class="tips-list">
+        <li><strong>اختر الحالة الصحية أولاً:</strong> حدد الحالة الصحية التي تريد التركيز عليها، أو أبقِ الخيار على التحليل الشامل.</li>
+        <li><strong>قرّب على جدول الحقائق والمكونات:</strong> اجعل الكاميرا قريبة ومباشرة على قائمة المكونات والقيم الغذائية والرموز، ولا تكتفِ بتصوير واجهة الكيس فقط.</li>
+        <li><strong>تجنب انعكاس الضوء واللمعة:</strong> صوّر في إضاءة واضحة مع إمالة بسيطة للعبوة إذا كان الكيس لامعاً حتى لا يحجب الضوء الأرقام أو الكلمات.</li>
+        <li><strong>ثبّت يدك وتأكد من اتجاه النص:</strong> تجنب الاهتزاز أو الغباش، واجعل السطور معدولة وسهلة القراءة قبل رفع الصورة.</li>
+        <li><strong>تجنب الصور البعيدة أو المصغّرة:</strong> التقط صورة واضحة مباشرة للمنتج حتى لا يظهر تنبيه عدم وضوح التفاصيل.</li>
+        <li><strong>أضف سؤالك ثم ابدأ الفحص:</strong> اكتب أي ملاحظة إضافية إن رغبت، واضغط <strong>فحص المنتج وإظهار التقرير</strong>، ويمكنك نسخ النتيجة بزر <strong>نسخ التقرير</strong>.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div class="supervision-line">
+        <span>✦</span>
+        <span class="sup-prefix">Supervision:</span>
+        <span class="sup-author">Hashed Al-Hafizi</span>
+      </div>
+      <div class="footer-arabic-credit">
+        <span>✧</span>
+        <span>إشراف: حاشد الحفيظي</span>
+      </div>
+      <div class="disclaimer-line">تنبيه إرشادي: التحليل الغذائي وقراءة الملصقات يهدفان للتوعية والمساعدة ولا يغنيان عن استشارة الطبيب أو أخصائي التغذية.</div>
+      <div class="mubayan-footer-actions">
+        <button id="openPrivacyBtn" class="mubayan-pill-btn" type="button">🛡️ سياسة الخصوصية وإخلاء المسؤولية</button>
+        <a href="https://t.me/mubayan_support_bot" target="_blank" rel="noopener noreferrer" class="mubayan-pill-btn mubayan-tg-btn">✈️ دعم مُبَيِّن</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- نافذة سياسة الخصوصية وإخلاء المسؤولية -->
+  <div id="privacyModal" class="privacy-modal-overlay" dir="rtl" aria-hidden="true">
+    <div class="privacy-modal-card" role="dialog" aria-labelledby="privacyTitle">
+      <div class="privacy-modal-header">
+        <h3 id="privacyTitle">سياسة الخصوصية وإخلاء المسؤولية</h3>
+        <button id="closePrivacyTop" class="privacy-close-icon" type="button">&times;</button>
+      </div>
+      <div class="privacy-modal-body">
+        <p class="privacy-date">آخر تحديث: ديسمبر 2026</p>
+        <h4>1. طبيعة الخدمة وإخلاء المسؤولية</h4>
+        <ul>
+          <li>يوفّر تطبيق <strong>مُبَيِّن</strong> خدمة مساعدة وإرشادية تعتمد على الذكاء الاصطناعي لقراءة وتحليل بيانات المنتجات المعروضة في الصور.</li>
+          <li>النتائج والمخرجات المقدّمة هي <strong>أدوات مساعدة للاسترشاد فقط</strong>، ولا تُعدّ فتوى شرعية ملزمة أو استشارة طبية أو تشخيصاً صحياً أو رأياً قانونياً رسمياً.</li>
+          <li>قد تختلف دقة القراءة أحياناً بسبب الإضاءة أو انعكاس الكاميرا أو طيّ العبوة؛ لذا يُنصح دائماً بالتحقق المباشر من الملصق الأصلي للمنتج، خصوصاً في حالات الحساسية الغذائية أو الطبية.</li>
+          <li>لا يتحمّل تطبيق <strong>مُبَيِّن</strong> أو مطوّره أي مسؤولية عن قرارات الشراء أو الاستهلاك أو أي أضرار قد تنشأ عن الاعتماد على التحليل الآلي دون التحقق من المصدر الأساسي.</li>
+        </ul>
+        <h4>2. الخصوصية والتعامل مع الصور والبيانات</h4>
+        <ul>
+          <li><strong>صور المنتجات:</strong> تُستخدم الصور الملتقطة أو المرفوعة لغرض إجراء التحليل الفوري فقط، ولا تُعرض للعامة ولا تُستغل لأغراض إعلانية خارجية.</li>
+          <li><strong>التواصل والملاحظات:</strong> عند إرسال ملاحظة أو بلاغ عبر بوت الدعم (<strong>@mubayan_support_bot</strong>)، تُستخدم الرسالة لتحسين الخدمة والرد على استفسارك فقط.</li>
+        </ul>
+        <h4>3. الاستخدام والباقات المستقبلية</h4>
+        <ul>
+          <li>التطبيق متاح حالياً للاستخدام والتجربة، وقد تُطبّق لاحقاً سقوف استخدام يومية أو باقات اشتراك شهرية مع إشعار واضح داخل التطبيق.</li>
+        </ul>
+        <h4>4. التعديلات على السياسة</h4>
+        <p>قد يتم تحديث هذه السياسة من وقت لآخر مع تطوير مزايا التطبيق، ويُعدّ استمرار استخدامك للتطبيق موافقةً على النسخة المحدّثة.</p>
+      </div>
+      <div class="privacy-modal-footer">
+        <button id="acceptPrivacyBtn" class="privacy-confirm-btn" type="button">فهمت وموافق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://health-guide-api.salhalhfyzy247.workers.dev";
+
+    const galleryInput = document.getElementById("galleryInput");
+    const cameraInput = document.getElementById("cameraInput");
+    const previewWrap = document.getElementById("previewWrap");
+    const preview = document.getElementById("preview");
+    const fileMeta = document.getElementById("fileMeta");
+    const conditionSelect = document.getElementById("conditionSelect");
+    const extraNote = document.getElementById("extraNote");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const resultBox = document.getElementById("resultBox");
+    const statusBadge = document.getElementById("statusBadge");
+
+    let base64Image = null;
+    let mimeType = "image/jpeg";
+
+    function compressImageToBase64(dataUrl, maxWidth = 1280, quality = 0.82) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL("image/jpeg", quality);
+          resolve({
+            mime: "image/jpeg",
+            dataUrl: compressed,
+            base64: compressed.split(",")[1]
+          });
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function handleSelectedFile(file, sourceLabel) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const compressed = await compressImageToBase64(reader.result);
+        mimeType = compressed.mime;
+        base64Image = compressed.base64;
+        preview.src = compressed.dataUrl;
+        previewWrap.style.display = "block";
+        fileMeta.textContent = `تم تجهيز الصورة (${sourceLabel}): ${file.name || "صورة المنتج"}`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    galleryInput.addEventListener("change", (e) => {
+      handleSelectedFile(e.target.files?.[0], "من الاستوديو");
+      cameraInput.value = "";
+    });
+
+    cameraInput.addEventListener("change", (e) => {
+      handleSelectedFile(e.target.files?.[0], "من الكاميرا");
+      galleryInput.value = "";
+    });
+
+    clearBtn.addEventListener("click", () => {
+      galleryInput.value = "";
+      cameraInput.value = "";
+      extraNote.value = "";
+      base64Image = null;
+      preview.src = "";
+      previewWrap.style.display = "none";
+      fileMeta.textContent = "";
+      statusBadge.className = "status-pill";
+      statusBadge.textContent = "بانتظار الفحص";
+      resultBox.textContent = "اختر صورة من الاستوديو أو صوّر المنتج، ثم اضغط على زر الفحص ليظهر التقرير الكامل هنا.";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const text = resultBox.textContent.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "✓ تم النسخ";
+        setTimeout(() => { copyBtn.textContent = "📄 نسخ التقرير"; }, 1800);
+      } catch {
+        copyBtn.textContent = "تعذر النسخ";
+        setTimeout(() => { copyBtn.textContent = "📄 نسخ التقرير"; }, 1800);
+      }
+    });
+
+    function cleanReportText(raw) {
+      if (!raw) return "";
+      return raw
+        .replace(/^#{1,6}\s*/gm, "")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/^\s*\*\s+/gm, "• ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    function updateStatusBadge(text) {
+      statusBadge.className = "status-pill";
+      const evalMatch = text.match(/(?:التقييم الصحي|التقييم)[^\n]*\n?([^\n]*)/i);
+      const evalScope = evalMatch ? `${evalMatch[0]} ${evalMatch[1] || ""}` : text;
+
+      if (/غير صحي|مضر جداً|خطر/i.test(evalScope)) {
+        statusBadge.classList.add("status-unhealthy");
+        statusBadge.textContent = "⚠️ غير صحي / تنبيه";
+      } else if (/متوسط|باعتدال|معتدل/i.test(evalScope)) {
+        statusBadge.classList.add("status-moderate");
+        statusBadge.textContent = "🔸 متوسط / باعتدال";
+      } else if (/\bصحي\b|جيد/i.test(evalScope)) {
+        statusBadge.classList.add("status-healthy");
+        statusBadge.textContent = "✅ صحي";
+      } else {
+        statusBadge.textContent = "تم التحليل";
+      }
+    }
+
+    function extractReplyText(data) {
+      if (!data) return "لم يتم استلام رد من الخادم.";
+      if (typeof data === "string") return cleanReportText(data);
+      if (data.reply) return cleanReportText(data.reply);
+      if (data.text) return cleanReportText(data.text);
+      if (data.candidates?.[0]?.content?.parts) {
+        const joined = data.candidates[0].content.parts.map((p) => p.text || "").join("");
+        return cleanReportText(joined);
+      }
+      return JSON.stringify(data, null, 2);
+    }
+
+    analyzeBtn.addEventListener("click", async () => {
+      if (!base64Image) {
+        resultBox.textContent = "يرجى أولاً اختيار صورة من الاستوديو أو تصوير المنتج بالكاميرا.";
+        return;
+      }
+
+      const condition = conditionSelect.value;
+      const note = extraNote.value.trim();
+
+      const promptText = `
+أنت خبير تغذية وصحة عامة وفاحص ملصقات غذائية دقيق. اقرأ كل ما يظهر في الصورة بوضوح وقدّم تقريراً منظماً ومرتباً باللغة العربية:
+
+1. قراءة المنتج والمكونات:
+   - اسم المنتج ونوعه والشركة المصنعة إن ظهرت.
+   - قراءة كاملة للمكونات والنصوص والرموز الظاهرة (وإذا كان هناك جزء غير واضح أو مقطوع اذكره بوضوح).
+
+2. القيم الغذائية والمواد المضافة:
+   - السعرات، السكريات، الدهون المشبعة/المهدرجة، الصوديوم/الملح، البروتين، الألياف، وأي إضافات أو ملونات أو مواد حافظة أو منكهات ظاهرة.
+
+3. التقييم الصحي:
+   - حدد بوضوح: (صحي / متوسط / غير صحي) مع السبب المباشر.
+
+4. الأضرار والمخاطر على المصابين:
+   - أضراره أو تأثيراته المحتملة مع التركيز على: (${condition}).
+
+5. بديل صحي أنسب:
+   - اقترح بديلاً أفضل من السوبرماركت.
+${note ? `\n6. ملاحظة المستخدم:\n${note}` : ""}
+      `.trim();
+
+      analyzeBtn.disabled = true;
+      statusBadge.className = "status-pill";
+      statusBadge.textContent = "⏳ جاري التحليل...";
+      resultBox.textContent = "جاري قراءة المنتج وتحليله صحياً...";
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            prompt: promptText,
+            imageBase64: base64Image,
+            mimeType,
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  { text: promptText },
+                  { inline_data: { mime_type: mimeType, data: base64Image } }
+                ]
+              }
+            ]
+          })
+        });
+
+        const rawText = await res.text();
+        let parsed;
+        try { parsed = JSON.parse(rawText); } catch { parsed = rawText; }
+
+        if (!res.ok) {
+          statusBadge.className = "status-pill status-unhealthy";
+          statusBadge.textContent = "خطأ في الطلب";
+          resultBox.textContent = `حدث خطأ (${res.status}): ${typeof parsed === "string" ? parsed : JSON.stringify(parsed)}`;
+        } else {
+          const finalText = extractReplyText(parsed);
+          resultBox.textContent = finalText;
+          updateStatusBadge(finalText);
+        }
+      } catch (err) {
+        statusBadge.className = "status-pill status-unhealthy";
+        statusBadge.textContent = "تعذر الاتصال";
+        resultBox.textContent = `تعذر الاتصال بالخادم: ${err.message}`;
+      } finally {
+        analyzeBtn.disabled = false;
+      }
+    });
+
+    (function() {
+      const modal = document.getElementById("privacyModal");
+      const openBtn = document.getElementById("openPrivacyBtn");
+      const closeTopBtn = document.getElementById("closePrivacyTop");
+      const acceptBtn = document.getElementById("acceptPrivacyBtn");
+      const openModal = () => {
+        if (!modal) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      };
+      const closeModal = () => {
+        if (!modal) return;
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      };
+      if (openBtn) openBtn.addEventListener("click", openModal);
+      if (closeTopBtn) closeTopBtn.addEventListener("click", closeModal);
+      if (acceptBtn) acceptBtn.addEventListener("click", closeModal);
+      if (modal) {
+        modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      }
+    })();
+  </script>
+</body>
+</html>
