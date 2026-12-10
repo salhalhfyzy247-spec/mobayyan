@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "dev.workers.salhalhfyzy247.mobayyan.twa",
-        "sha256_cert_fingerprints": ["94:5A:27:4F:82:31:4F:E2:B6:BA:9E:32:6B:5D:A5:86:26:A0:7A:AB:66:28:90:5D:4A:BE:A8:7E:97:AC:2A:04"]
-      }
-    }]
